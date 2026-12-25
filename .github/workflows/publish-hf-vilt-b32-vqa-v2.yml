@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
     paths:
+      - 'docs/project-docs.json'
+      - 'docs/readme-templates/**'
+      - 'scripts/render_project_docs.py'
       - 'hf-models/vilt-b32-vqa-v2/**'
       - 'scripts/stage_hf_model.py'
       - '.github/workflows/publish-hf-vilt-b32-vqa-v2.yml'
@@ -32,10 +35,28 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Render reviewed platform documentation
+        run: python scripts/render_project_docs.py
       - name: Validate and stage exact files
         run: |
           python scripts/stage_hf_model.py hf-models/vilt-b32-vqa-v2/release.json vilt-b32-vqa-v2 hf-stage
 
+      - name: Stage generated model card and update only its checksum
+        run: |
+          python - <<'PY_CARD'
+          import hashlib, pathlib, shutil
+          stage = pathlib.Path('hf-stage')
+          card = stage / 'README.md'
+          inventory = stage / 'SHA256SUMS.txt'
+          lines = inventory.read_text().splitlines()
+          matches = [i for i, line in enumerate(lines) if line.split(maxsplit=1)[-1] == 'README.md']
+          if len(matches) != 1:
+              raise SystemExit('Expected exactly one verified README checksum')
+          shutil.copyfile('docs/generated/hf-models/vilt-b32-vqa-v2/README.md', card)
+          lines[matches[0]] = hashlib.sha256(card.read_bytes()).hexdigest() + '  README.md'
+          inventory.write_text('\n'.join(lines) + '\n')
+          PY_CARD
+          (cd hf-stage && sha256sum -c SHA256SUMS.txt)
       - name: Install supported Hugging Face CLI
         if: vars.HF_PUBLISH_VILT_ENABLED == 'true'
         run: python -m pip install 'huggingface_hub>=1.19.0,<2'

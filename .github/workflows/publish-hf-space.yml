@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
     paths:
+      - 'docs/project-docs.json'
+      - 'docs/readme-templates/**'
+      - 'scripts/render_project_docs.py'
       - 'hf-space/**'
       - '.github/workflows/publish-hf-space.yml'
 
@@ -31,6 +34,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Render reviewed platform documentation
+        run: python scripts/render_project_docs.py
       - name: Validate and stage exact files
         run: |
           mkdir -p hf-stage

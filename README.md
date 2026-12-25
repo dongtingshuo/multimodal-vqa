@@ -1,5 +1,9 @@
 # Multimodal VQA and VQA Studio
 
+[![Docs](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/docs.yml/badge.svg)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/docs.yml)
+[![HF beit3-base-vqa-v2](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-beit3-base-vqa-v2.yml/badge.svg)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-beit3-base-vqa-v2.yml)
+[![HF Space](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-space.yml/badge.svg)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-space.yml)
+[![HF vilt-b32-vqa-v2](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-vilt-b32-vqa-v2.yml/badge.svg)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-vilt-b32-vqa-v2.yml)
 [![CI](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/ci.yml/badge.svg)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](pyproject.toml)
@@ -520,3 +524,11 @@ This repository implements a compact VQA classification pipeline for practical t
 ## Hugging Face publishing / 自动发布
 
 See [Publishing guide / 发布说明](HF-PUBLISH.md) for the reviewed artifact and demo publication workflow.
+
+## Documentation source / 文档统一来源
+
+Edit `docs/project-docs.json` for shared facts and `docs/readme-templates/` for platform-specific wording; run `python scripts/render_project_docs.py` to regenerate the documents. The Docs workflow validates and commits generated Markdown on main. HF publication remains gated until the reviewed artifacts and trusted publisher are configured.
+
+共同事实更新 `docs/project-docs.json`，平台专属文案修改 `docs/readme-templates/`，执行上述渲染命令生成文档。主分支 Docs 工作流可自动更新生成文档；HF 发布仍须完成可信发布授权及产物核验。
+
+[Documentation source / 文档统一来源](docs/DOCUMENTATION_SOURCE.md)

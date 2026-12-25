@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "values": {
+    "title": "Multimodal VQA and VQA Studio",
+    "summary_zh": "基于 PyTorch 的多模态视觉问答系统，面向 VQA v2.0 与 COCO 2014。支持可复现训练、官方协议评估、命令行推理、Gradio 演示和原生 macOS 应用 VQA Studio。",
+    "summary_en": "A PyTorch visual question answering system for VQA v2.0 and COCO 2014, with reproducible training, official-protocol evaluation, CLI inference, a Gradio demo, and the native VQA Studio app for macOS.",
+    "beit_name": "BEiT-3 Base A",
+    "beit_score": "74.22",
+    "vilt_score": "68.42",
+    "score_delta": "5.80",
+    "questions": "214,354",
+    "beit_hard": "0.6667",
+    "beit_internal": "0.7546",
+    "vilt_hard": "0.6126",
+    "vilt_internal": "0.7101",
+    "beit_internal_count": "210,834",
+    "vilt_internal_count": "209,608",
+    "beit_version": "beit3-a-v1",
+    "vilt_version": "v0.3.0",
+    "space_title": "VQA Studio"
+  },
+  "outputs": [
+    {
+      "template": "docs/readme-templates/github.md.in",
+      "output": "README.md"
+    },
+    {
+      "template": "docs/readme-templates/hf-beit3.md.in",
+      "output": "docs/generated/hf-models/beit3-base-vqa-v2/README.md"
+    },
+    {
+      "template": "docs/readme-templates/hf-vilt.md.in",
+      "output": "docs/generated/hf-models/vilt-b32-vqa-v2/README.md"
+    },
+    {
+      "template": "docs/readme-templates/hf-space.md.in",
+      "output": "hf-space/README.md"
+    }
+  ]
+}
