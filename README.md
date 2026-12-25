@@ -1,9 +1,9 @@
 # Multimodal VQA and VQA Studio
 
 [![Docs](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/docs.yml)
-[![HF beit3-base-vqa-v2](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-beit3-base-vqa-v2.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-beit3-base-vqa-v2.yml)
-[![HF Space preflight](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-space.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-space.yml)
-[![HF vilt-b32-vqa-v2](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-vilt-b32-vqa-v2.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-vilt-b32-vqa-v2.yml)
+[![CD HF BEiT-3](https://img.shields.io/github/actions/workflow/status/dongtingshuo/multimodal-vqa/publish-hf-beit3-base-vqa-v2.yml?branch=main&event=push&label=CD%20HF%20BEiT-3)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-beit3-base-vqa-v2.yml)
+[![CD HF Space - GPU pending](https://img.shields.io/badge/CD%20HF%20Space-GPU%20pending-orange?style=flat)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-space.yml) [![HF Space preflight](https://img.shields.io/github/actions/workflow/status/dongtingshuo/multimodal-vqa/publish-hf-space.yml?branch=main&event=workflow_dispatch&label=HF%20Space%20preflight)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-space.yml)
+[![CD HF ViLT](https://img.shields.io/github/actions/workflow/status/dongtingshuo/multimodal-vqa/publish-hf-vilt-b32-vqa-v2.yml?branch=main&event=push&label=CD%20HF%20ViLT)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-vilt-b32-vqa-v2.yml)
 [![CI](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](pyproject.toml)
