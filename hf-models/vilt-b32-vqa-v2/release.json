@@ -1,0 +1,17 @@
+{
+  "tag": "v0.3.0",
+  "source": {
+    "asset": "best.pt",
+    "size": 1409005580,
+    "sha256": "0cce251f02a7b5349b90c0a6e41850168cc01a700f36fe03663887bae7dbf213"
+  },
+  "metrics": {
+    "asset": "official_vqa_metrics.json",
+    "size": 1777,
+    "sha256": "7f0167c62d15dac7bf637422bf20ab449b33efaa9f38400ffca29aaa9fddd4df"
+  },
+  "model_tensor_count": 212,
+  "inference_only_verified": true,
+  "redistribution_reviewed": true,
+  "redistribution_scope": "Original publicly released trained model, inference tensors only and original project licensing notice; upstream Apache model and processor terms and training data caveats documented separately."
+}

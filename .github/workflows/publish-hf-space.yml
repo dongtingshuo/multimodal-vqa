@@ -10,6 +10,7 @@ on:
       - 'docs/readme-templates/**'
       - 'scripts/render_project_docs.py'
       - 'hf-space/**'
+      - 'vqa_project/**'
       - '.github/workflows/publish-hf-space.yml'
 
 permissions:
@@ -47,8 +48,29 @@ jobs:
           cp hf-space/app.py hf-stage/app.py
           test -f hf-space/requirements.txt && test ! -L hf-space/requirements.txt
           cp hf-space/requirements.txt hf-stage/requirements.txt
-          python -m py_compile hf-stage/app.py
-          rm -rf hf-stage/__pycache__
+          mkdir -p hf-stage/vqa_project
+          test -f vqa_project/__init__.py && test ! -L vqa_project/__init__.py
+          cp vqa_project/__init__.py hf-stage/vqa_project/__init__.py
+          test -f vqa_project/answers.py && test ! -L vqa_project/answers.py
+          cp vqa_project/answers.py hf-stage/vqa_project/answers.py
+          test -f vqa_project/beit3.py && test ! -L vqa_project/beit3.py
+          cp vqa_project/beit3.py hf-stage/vqa_project/beit3.py
+          test -f vqa_project/config.py && test ! -L vqa_project/config.py
+          cp vqa_project/config.py hf-stage/vqa_project/config.py
+          test -f vqa_project/data.py && test ! -L vqa_project/data.py
+          cp vqa_project/data.py hf-stage/vqa_project/data.py
+          test -f vqa_project/engine.py && test ! -L vqa_project/engine.py
+          cp vqa_project/engine.py hf-stage/vqa_project/engine.py
+          test -f vqa_project/hf.py && test ! -L vqa_project/hf.py
+          cp vqa_project/hf.py hf-stage/vqa_project/hf.py
+          test -f vqa_project/inputs.py && test ! -L vqa_project/inputs.py
+          cp vqa_project/inputs.py hf-stage/vqa_project/inputs.py
+          test -f vqa_project/model.py && test ! -L vqa_project/model.py
+          cp vqa_project/model.py hf-stage/vqa_project/model.py
+          test -f vqa_project/vqa_normalization.py && test ! -L vqa_project/vqa_normalization.py
+          cp vqa_project/vqa_normalization.py hf-stage/vqa_project/vqa_normalization.py
+          python -m py_compile hf-stage/app.py hf-stage/vqa_project/*.py
+          rm -rf hf-stage/__pycache__ hf-stage/vqa_project/__pycache__
           test -f hf-stage/README.md
 
       - name: Install supported Hugging Face CLI

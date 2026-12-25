@@ -1,3 +1,5 @@
 ## Reviewed inference artifacts
 
-Create `release.json` with the exact GitHub release tag and per-artifact SHA256, size, and asset filename. Only an inference package reviewed for redistribution may be referenced. Do not reference the old full training/optimizer checkpoint. Expected Hub files: best.pt, beit3.spm, manifest.json, README.md, LICENSE-code, LICENSE-Microsoft-UniLM.txt, evaluation-provenance.json, official_vqa_metrics.json. The workflow refuses missing or unexpected artifacts.
+The original inference-only GitHub release ZIP is verified against its pinned SHA256 and every approved member. Only known safe checkpoint fields and 497 tensor parameters are admitted.
+
+The immutable source inventory is in `release.json`. The workflow emits SHA256SUMS for the staged package and verifies all files by fresh Hub download after publishing is explicitly enabled. No original GitHub release asset is deleted.

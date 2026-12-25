@@ -1,0 +1,31 @@
+{
+  "tag": "beit3-a-v1",
+  "source": {
+    "asset": "beit3-a-vqa-v2-inference.zip",
+    "size": 925551383,
+    "sha256": "05b21faa756d1a1b3c4e105b0155e521eb2a5079b648cb274d00aa4054b8323b"
+  },
+  "members": {
+    "best.pt": {
+      "size": 924193528,
+      "sha256": "8d40a588cdedb124cfe48b05cdc726fb479ae7f0830888ab0a4c32d49e2d9ffd"
+    },
+    "beit3.spm": {
+      "size": 1356293,
+      "sha256": "6f5e2fefcf793761a76a6bfb8ad35489f9c203b25557673284b6d032f41043f4"
+    },
+    "manifest.json": {
+      "size": 1164,
+      "sha256": "c5a71aaa90b19a548cb8b9eabf1ad84fa0d0d94769ca7e51e372b10e5b62e1f6"
+    }
+  },
+  "license": {
+    "asset": "LICENSE-Microsoft-UniLM.txt",
+    "size": 1104,
+    "sha256": "904dc4d8749877f1dba1cda48200d2462dccbeb7c134d5e4ef6fa75e0198c8fe"
+  },
+  "model_tensor_count": 497,
+  "inference_only_verified": true,
+  "redistribution_reviewed": true,
+  "redistribution_scope": "Original publicly released inference-only checkpoint, original upstream notice, reviewed release and public evaluation files; not a blanket model/data license."
+}

@@ -37,6 +37,8 @@ jobs:
           python-version: '3.12'
       - name: Render reviewed platform documentation
         run: python scripts/render_project_docs.py
+      - name: Install pinned CPU-only export dependencies
+        run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
       - name: Validate and stage exact files
         run: |
           python scripts/stage_hf_model.py hf-models/beit3-base-vqa-v2/release.json beit3-base-vqa-v2 hf-stage

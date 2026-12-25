@@ -1,3 +1,5 @@
 ## Reviewed inference artifacts
 
-Create `release.json` with the exact GitHub release tag and per-artifact SHA256, size, and asset filename. Only an inference package reviewed for redistribution may be referenced. Do not reference the old full training/optimizer checkpoint. Expected Hub files: best.pt, manifest.json, README.md, LICENSE-code, LICENSE-Apache-2.0.txt, official_vqa_metrics.json. The workflow refuses missing or unexpected artifacts.
+The pinned original inference model checkpoint is safely loaded via weights_only with only PyTorch’s TorchVersion class explicitly allowed. The exporter strips optimizer, scheduler, scaler, RNG and training state, preserves the selected architecture, preprocessing, vocabulary and measured metrics, and checks all 212 tensor values after reload.
+
+The immutable source inventory is in `release.json`. The workflow emits SHA256SUMS for the staged package and verifies all files by fresh Hub download after publishing is explicitly enabled. No original GitHub release asset is deleted.
