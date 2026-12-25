@@ -1,0 +1,77 @@
+# Only reviewed files are published. No HF secret, no deletion, no training.
+name: Publish reviewed Hugging Face Space
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'hf-space/**'
+      - '.github/workflows/publish-hf-space.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hf-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main' && (vars.HF_PUBLISH_SPACE_ENABLED == 'true' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Validate and stage exact files
+        run: |
+          mkdir -p hf-stage
+          test -f hf-space/README.md && test ! -L hf-space/README.md
+          cp hf-space/README.md hf-stage/README.md
+          test -f hf-space/LICENSE && test ! -L hf-space/LICENSE
+          cp hf-space/LICENSE hf-stage/LICENSE
+          test -f hf-space/app.py && test ! -L hf-space/app.py
+          cp hf-space/app.py hf-stage/app.py
+          test -f hf-space/requirements.txt && test ! -L hf-space/requirements.txt
+          cp hf-space/requirements.txt hf-stage/requirements.txt
+          python -m py_compile hf-stage/app.py
+          rm -rf hf-stage/__pycache__
+          test -f hf-stage/README.md
+
+      - name: Install supported Hugging Face CLI
+        if: vars.HF_PUBLISH_SPACE_ENABLED == 'true'
+        run: python -m pip install 'huggingface_hub>=1.19.0,<2'
+      - name: Publish staged files without deleting Hub files
+        if: vars.HF_PUBLISH_SPACE_ENABLED == 'true'
+        env:
+          HF_OIDC_RESOURCE: spaces/TingshuoDong/vqa-studio
+        run: hf upload TingshuoDong/vqa-studio hf-stage . --repo-type space --commit-message "Publish reviewed files from ${GITHUB_SHA:0:12}"
+      - name: Verify published files by fresh download
+        if: vars.HF_PUBLISH_SPACE_ENABLED == 'true'
+        env:
+          HF_OIDC_RESOURCE: spaces/TingshuoDong/vqa-studio
+        run: |
+          python - <<'PY_VERIFY'
+          from pathlib import Path
+          import hashlib, subprocess
+          source = Path("hf-stage")
+          destination = Path("hf-verify")
+          for path in sorted(source.rglob("*")):
+              if not path.is_file(): continue
+              name = path.relative_to(source).as_posix()
+              subprocess.run(["hf", "download", "TingshuoDong/vqa-studio", name, "--repo-type", "space", "--local-dir", str(destination)], check=True)
+              remote = destination / name
+              def sha(p):
+                  with p.open("rb") as f: return hashlib.file_digest(f, "sha256").hexdigest()
+              if not remote.is_file() or path.stat().st_size != remote.stat().st_size or sha(path) != sha(remote):
+                  raise SystemExit("HF round-trip mismatch: " + name)
+          print("All staged files verified by fresh download.")
+          PY_VERIFY

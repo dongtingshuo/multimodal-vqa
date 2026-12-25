@@ -516,3 +516,7 @@ This project is released under the MIT License. See [LICENSE](LICENSE).
 This repository implements a compact VQA classification pipeline for practical training, controlled evaluation, and local demonstration. Toy reports are not benchmarks. The reported BEiT-3 `74.22` and ViLT `68.42` are public validation results, not test-dev/test-standard leaderboard submissions. Full training requires large datasets and suitable GPU resources. This is not a reproduction of large-scale generative vision-language models such as BLIP, Flamingo, or LLaVA.
 
 本工程实现的是一个面向实际训练、受控评估和本地演示的紧凑型 VQA 分类管线。玩具报告不是 benchmark。BEiT-3 的 `74.22` 和 ViLT 的 `68.42` 都是公开验证集结果，不是 test-dev/test-standard 榜单提交成绩。全量训练需要大规模数据集和合适的 GPU 资源。本工程并非 BLIP、Flamingo、LLaVA 等大规模生成式视觉语言模型的复现。
+
+## Hugging Face publishing / 自动发布
+
+See [Publishing guide / 发布说明](HF-PUBLISH.md) for the reviewed artifact and demo publication workflow.
