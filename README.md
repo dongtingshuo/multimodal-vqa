@@ -11,6 +11,16 @@
 [![BEiT-3](https://img.shields.io/badge/Hugging%20Face-BEiT--3-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/TingshuoDong/beit3-base-vqa-v2)
 [![ViLT](https://img.shields.io/badge/Hugging%20Face-ViLT-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/TingshuoDong/vilt-b32-vqa-v2)
 
+![Dataset](https://img.shields.io/badge/Dataset-VQA%20v2%20%2F%20COCO%202014-334155?style=flat)
+[![BEiT-3 official val](https://img.shields.io/badge/BEiT--3%20official%20val-74.22%25-334155?style=flat)](https://huggingface.co/TingshuoDong/beit3-base-vqa-v2)
+[![ViLT official val](https://img.shields.io/badge/ViLT%20official%20val-68.42%25-334155?style=flat)](https://huggingface.co/TingshuoDong/vilt-b32-vqa-v2)
+[![BEiT-3 release](https://img.shields.io/badge/BEiT--3%20release-beit3--a--v1-334155?style=flat)](https://github.com/dongtingshuo/multimodal-vqa/releases/tag/beit3-a-v1)
+[![ViLT release](https://img.shields.io/badge/ViLT%20release-v0.3.0-334155?style=flat)](https://github.com/dongtingshuo/multimodal-vqa/releases/tag/v0.3.0)
+![UI](https://img.shields.io/badge/UI-Gradio-F97316?style=flat)
+![Native app](https://img.shields.io/badge/Native%20app-macOS-F05138?style=flat)
+[![Tests](https://img.shields.io/badge/Tests-pytest%20%2F%20package%20build-334155?style=flat)](.github/workflows/ci.yml)
+[![CI Python](https://img.shields.io/badge/CI%20Python-3.10%20%2F%203.12-3776AB?style=flat)](.github/workflows/ci.yml)
+
 基于 PyTorch 的多模态视觉问答系统，面向 VQA v2.0 与 COCO 2014。支持可复现训练、官方协议评估、命令行推理、Gradio 演示和原生 macOS 应用 VQA Studio。
 
 A PyTorch visual question answering system for VQA v2.0 and COCO 2014, with reproducible training, official-protocol evaluation, CLI inference, a Gradio demo, and the native VQA Studio app for macOS.
