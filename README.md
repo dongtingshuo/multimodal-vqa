@@ -1,12 +1,15 @@
 # Multimodal VQA and VQA Studio
 
-[![Docs](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/docs.yml/badge.svg)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/docs.yml)
-[![HF beit3-base-vqa-v2](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-beit3-base-vqa-v2.yml/badge.svg)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-beit3-base-vqa-v2.yml)
-[![HF Space](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-space.yml/badge.svg)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-space.yml)
-[![HF vilt-b32-vqa-v2](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-vilt-b32-vqa-v2.yml/badge.svg)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-vilt-b32-vqa-v2.yml)
-[![CI](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/ci.yml/badge.svg)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/ci.yml)
+[![Docs](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/docs.yml)
+[![HF beit3-base-vqa-v2](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-beit3-base-vqa-v2.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-beit3-base-vqa-v2.yml)
+[![HF Space preflight](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-space.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-space.yml)
+[![HF vilt-b32-vqa-v2](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-vilt-b32-vqa-v2.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/publish-hf-vilt-b32-vqa-v2.yml)
+[![CI](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/multimodal-vqa/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](pyproject.toml)
+[![PyTorch VQA](https://img.shields.io/badge/PyTorch-VQA-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![BEiT-3](https://img.shields.io/badge/Hugging%20Face-BEiT--3-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/TingshuoDong/beit3-base-vqa-v2)
+[![ViLT](https://img.shields.io/badge/Hugging%20Face-ViLT-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/TingshuoDong/vilt-b32-vqa-v2)
 
 基于 PyTorch 的多模态视觉问答系统，面向 VQA v2.0 与 COCO 2014。支持可复现训练、官方协议评估、命令行推理、Gradio 演示和原生 macOS 应用 VQA Studio。
 
@@ -527,8 +530,8 @@ See [Publishing guide / 发布说明](HF-PUBLISH.md) for the reviewed artifact a
 
 ## Documentation source / 文档统一来源
 
-Edit `docs/project-docs.json` for shared facts and `docs/readme-templates/` for platform-specific wording; run `python scripts/render_project_docs.py` to regenerate the documents. The Docs workflow validates and commits generated Markdown on main. HF publication remains gated until the reviewed artifacts and trusted publisher are configured.
+Edit `docs/project-docs.json` for shared facts and `docs/readme-templates/` for platform-specific wording; run `python scripts/render_project_docs.py` to regenerate the documents. The Docs workflow validates and commits generated Markdown on main. Model CD is connected. The GPU Space is pending free-hosting availability; its workflow badge may represent a preflight rather than a live app.
 
-共同事实更新 `docs/project-docs.json`，平台专属文案修改 `docs/readme-templates/`，执行上述渲染命令生成文档。主分支 Docs 工作流可自动更新生成文档；HF 发布仍须完成可信发布授权及产物核验。
+共同事实更新 `docs/project-docs.json`，平台专属文案修改 `docs/readme-templates/`，执行上述渲染命令生成文档。主分支 Docs 工作流可自动更新生成文档；模型权重已接通 HF CD；GPU Space 尚待免费托管名额，演示徽章仅代表工作流预检，非在线运行状态。
 
 [Documentation source / 文档统一来源](docs/DOCUMENTATION_SOURCE.md)
